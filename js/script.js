@@ -89,9 +89,12 @@ function frame() {
   const p = ease(clamp(cur / (about.offsetTop || vh)));
   let x, y, s;
   if (small) {
-    x = mix(-w / 2, -w / 2, p);
-    y = mix(-vh * 0.24, -vh * 0.08, p);
-    s = mix(1, 1.14, p);
+    // phones: the portrait glides down and grows, then fades out before the About text reaches the face
+    const h = $(".stage").offsetHeight,
+      q = ease(clamp(cur / (h * 0.7)));
+    x = -w / 2;
+    y = mix(-h * 0.27, -h * 0.05, q);
+    s = mix(1, 1.18, q);
   } else {
     const start = Math.min(vw * 0.73, vw - w / 2) - vw / 2 - w / 2,
       end = vw * 0.27 - vw / 2 - w / 2;
@@ -101,8 +104,17 @@ function frame() {
   }
   fig.style.transform = `translate3d(${x}px,${y}px,0) scale(${s})`;
   ghost.style.transform = `translate3d(${-cur * 0.25}px,0,0)`;
-  hero.style.opacity = 1 - clamp((cur - vh * 0.15) / (vh * 0.55));
-  hero.style.transform = `translateY(${-cur * 0.12}px)`;
+  hero.style.opacity = small
+    ? 1 - clamp(scrollY / (vh * 0.18))
+    : 1 - clamp((cur - vh * 0.15) / (vh * 0.55));
+  hero.style.pointerEvents = hero.style.opacity < 0.1 ? "none" : "auto";
+  fig.style.opacity = small
+    ? clamp(
+        (about.querySelector(".in").getBoundingClientRect().top - vh * 0.38) /
+          (vh * 0.4),
+      )
+    : 1;
+  hero.style.transform = `translateY(${small ? Math.min(scrollY, vh * 0.2) : -cur * 0.12}px)`; // phones: text fades in place, never sliding over the face
 
   const max = document.documentElement.scrollHeight - vh;
   $("#bar").style.transform = `scaleX(${clamp(scrollY / max)})`;

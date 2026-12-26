@@ -617,53 +617,55 @@ footer {
     font-size: 0.7rem;
   }
   .fig {
-    height: min(64svh, 118vw);
-    margin-left: 0;
+    height: min(62svh, 112vw);
   }
   .ghost {
-    top: 14vh;
+    top: 100px;
     font-size: 40vw;
   }
   #home {
     justify-content: flex-end;
-    padding-bottom: 84px;
+    padding-bottom: 36px;
+  }
+  #hero {
+    position: relative;
+    isolation: isolate;
+  }
+  #hero:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -70px -30px -36px;
     background: linear-gradient(
-      transparent 40%,
-      #0a0a0bcc 66%,
-      #0a0a0bcc 82%,
+      transparent,
+      #0a0a0bd9 80px,
+      #0a0a0bd9 85%,
       transparent
     );
   }
-  .links small {
-    min-width: 4.6rem;
-    letter-spacing: 0.18em;
-  }
-  .links a {
-    font-size: 0.92rem;
-  }
   #home h1 {
-    font-size: clamp(3.2rem, 16vw, 7rem);
+    font-size: clamp(3.2rem, 15vw, 7rem);
   }
   .title {
-    margin-top: 1rem;
+    margin-top: 0.8rem;
     letter-spacing: 0.14em;
   }
   .intro {
     font-size: 0.9rem;
   }
   .btns {
-    margin-top: 1.2rem;
+    margin-top: 1rem;
   }
   #about {
-    min-height: 150svh;
-    align-items: flex-end;
-    padding-bottom: 60px;
+    min-height: 0;
+    display: block;
+    padding-top: 45svh;
+    padding-bottom: 30px;
   }
   #about .in {
     width: 100%;
-    background: #0c0c0ee6;
     border-top: 2px solid var(--red);
-    padding: 1.8rem 1.25rem;
+    padding-top: 1.8rem;
   }
   .proj {
     grid-template-columns: 1fr 2rem;
